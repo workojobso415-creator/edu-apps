@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة التطبيقات التعليمية — 100% مجاني وبدون إنترنت</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --bg-grad: radial-gradient(circle at 85% 10%, #e0ecff 0%, #f4f7fb 45%, #e6fbf2 100%);
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --surface-glass: rgba(255, 255, 255, 0.88);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: #ecfdf5;
+      --whatsapp: #25d366;
+      --whatsapp-soft: #e9fbf0;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --warning: #f59e0b;
+      --warning-soft: #fffbeb;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 14px 32px -8px rgba(15, 23, 42, 0.12);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    html.dark {
+      --bg: #070d1a;
+      --bg-grad: radial-gradient(circle at 85% 10%, #172554 0%, #070d1a 48%, #064e3b 100%);
+      --surface: #0f172a;
+      --surface-alt: #1e293b;
+      --surface-glass: rgba(15, 23, 42, 0.88);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --accent: #10b981;
+      --accent-hover: #34d399;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --whatsapp-soft: rgba(37, 211, 102, 0.14);
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 18px 36px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; }
+    a { text-decoration: none; color: inherit; }
+
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; user-select: none; -webkit-user-select: none; }
+    .brand-icon {
+      width: 2.85rem; height: 2.85rem; border-radius: 15px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 1.45rem; box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.45);
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 1.12rem; font-weight: 900; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; }
+
+    .header-controls { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .lang-group {
+      display: flex; align-items: center; background: var(--surface-alt);
+      border: 1px solid var(--border); padding: 0.22rem; border-radius: 12px; gap: 0.15rem;
+    }
+    .lang-btn {
+      min-height: 36px; padding: 0.32rem 0.72rem; border-radius: 9px;
+      font-size: 0.78rem; font-weight: 800; color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35); }
+    .icon-btn {
+      min-width: 44px; min-height: 44px; border-radius: 12px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      font-size: 1.18rem; display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 0.12s ease, background-color 0.2s ease;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+
+    .hero { padding: 2.2rem 0 1.4rem; text-align: center; }
+    .trust-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--warning-soft); border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--text); font-size: 0.82rem; font-weight: 800;
+      padding: 0.44rem 1.05rem; border-radius: 999px; margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero h1 { font-size: clamp(1.6rem, 3.8vw, 2.55rem); font-weight: 900; letter-spacing: -0.02em; margin-bottom: 0.65rem; }
+    .hero p { font-size: 1rem; color: var(--text-muted); max-width: 680px; margin: 0 auto 1.4rem; }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    @media (min-width: 640px) { .stats-strip { grid-template-columns: repeat(4, 1fr); } }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 0.85rem 0.65rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-val { font-size: 1.25rem; font-weight: 900; color: var(--primary); }
+    .stat-lbl { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); margin-top: 0.15rem; }
+
+    .controls { display: flex; flex-direction: column; gap: 1rem; margin: 1.6rem 0 1.85rem; }
+    .search-wrap { position: relative; max-width: 600px; width: 100%; margin: 0 auto; }
+    .search-icon { position: absolute; inset-inline-start: 1.1rem; top: 50%; transform: translateY(-50%); font-size: 1.05rem; opacity: 0.65; pointer-events: none; }
+    .search-input {
+      width: 100%; min-height: 50px; padding: 0.82rem 1.1rem; padding-inline-start: 2.95rem;
+      border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface);
+      font-size: 0.96rem; font-weight: 600; box-shadow: var(--shadow-sm); outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft); }
+
+    .categories { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem; }
+    .pill {
+      min-height: 44px; padding: 0.55rem 1.1rem; border-radius: 999px;
+      border: 1.5px solid var(--border); background: var(--surface);
+      color: var(--text-muted); font-size: 0.86rem; font-weight: 800;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--primary); color: var(--text); }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 5px 14px -4px rgba(37, 99, 235, 0.45); }
+
+    .main { flex: 1; padding-bottom: 3rem; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg); padding: 1.35rem;
+      display: flex; flex-direction: column; gap: 0.9rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+    .app-icon {
+      width: 3.75rem; height: 3.75rem; border-radius: 18px; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 2rem;
+      flex-shrink: 0; box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.28);
+    }
+    .badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.35rem; }
+    .badge { font-size: 0.72rem; font-weight: 800; padding: 0.25rem 0.62rem; border-radius: 999px; }
+    .badge-free { background: var(--accent-soft); color: var(--accent-hover); }
+    .badge-off { background: var(--primary-soft); color: var(--primary); }
+
+    .card-title { font-size: 1.15rem; font-weight: 900; line-height: 1.35; }
+    .card-desc {
+      font-size: 0.9rem; color: var(--text-muted); flex: 1;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .card-meta {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.5rem; font-size: 0.8rem; font-weight: 700; color: var(--text-muted);
+      padding-top: 0.65rem; border-top: 1px solid var(--border);
+    }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+
+    .btn {
+      min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.68rem 0.85rem; border-radius: var(--radius-md);
+      font-size: 0.86rem; font-weight: 800;
+      transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-download { background: var(--accent-soft); color: var(--accent-hover); border: 1.5px solid rgba(16, 185, 129, 0.35); }
+    .btn-download:hover { background: var(--accent); color: #fff; }
+    .btn-share {
+      grid-column: 1 / -1; background: var(--whatsapp-soft); color: #15803d;
+      border: 1.5px solid rgba(37, 211, 102, 0.4);
+    }
+    html.dark .btn-share { color: #86efac; }
+    .btn-share:hover { background: var(--whatsapp); color: #052e16; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-ghost { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--primary); }
+
+    .empty-state {
+      grid-column: 1 / -1; text-align: center; padding: 3rem 1rem;
+      background: var(--surface); border: 1.5px dashed var(--border);
+      border-radius: var(--radius-lg); color: var(--text-muted); font-weight: 700;
+    }
+
+    .footer { border-top: 1px solid var(--border); background: var(--surface); padding: 1.3rem 0; font-size: 0.85rem; color: var(--text-muted); }
+    .footer-inner { display: flex; align-items: center; justify-content: center; text-align: center; flex-wrap: wrap; gap: 0.75rem; }
+
+    .launcher-overlay { position: fixed; inset: 0; z-index: 100; background: #070d1a; display: none; flex-direction: column; }
+    .launcher-overlay.open { display: flex; }
+    .launcher-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.55rem 0.9rem; background: #0f172a; color: #f8fafc;
+      border-bottom: 1px solid #1e293b; flex-shrink: 0;
+    }
+    .launcher-title { font-size: 0.94rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .launcher-btn {
+      min-height: 42px; padding: 0.45rem 0.95rem; border-radius: 10px;
+      font-size: 0.82rem; font-weight: 800; background: #1e293b; color: #f8fafc;
+      border: 1px solid #334155; display: inline-flex; align-items: center; gap: 0.35rem; flex-shrink: 0;
+    }
+    .launcher-btn:hover { background: #334155; }
+    .launcher-frame { flex: 1; width: 100%; height: 100%; border: none; background: #ffffff; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90; background: rgba(7, 13, 26, 0.72);
+      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 1.4rem;
+    }
+    .modal.modal-xl { max-width: 980px; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.1rem; }
+    .modal-header h2 { font-size: 1.2rem; font-weight: 900; }
+
+    .step-list { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.2rem; }
+    .step-item {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 0.85rem;
+    }
+    .step-num {
+      width: 2rem; height: 2rem; border-radius: 999px; background: var(--primary); color: #fff;
+      font-weight: 900; font-size: 0.88rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
+    .admin-tab {
+      min-height: 40px; padding: 0.45rem 0.95rem; border-radius: 10px;
+      font-size: 0.84rem; font-weight: 800; color: var(--text-muted);
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .admin-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-bottom: 0.85rem; }
+    @media (min-width: 600px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+      .form-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    .field label { display: block; font-size: 0.76rem; font-weight: 800; color: var(--text-muted); margin-bottom: 0.28rem; }
+    .field input, .field select, .field textarea {
+      width: 100%; min-height: 44px; padding: 0.58rem 0.75rem;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--surface-alt); font-size: 0.88rem; outline: none;
+    }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); }
+
+    .admin-list { display: flex; flex-direction: column; gap: 0.65rem; }
+    .admin-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; padding: 0.85rem; background: var(--surface-alt);
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+    }
+    .admin-row-info { display: flex; align-items: center; gap: 0.75rem; min-width: 200px; flex: 1; }
+    .admin-row-icon {
+      width: 2.6rem; height: 2.6rem; border-radius: 12px; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0;
+    }
+    .admin-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    .mini-btn {
+      min-height: 36px; padding: 0.35rem 0.65rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 800; background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .mini-btn:hover { border-color: var(--primary); }
+    .mini-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+
+    .deploy-card {
+      background: var(--primary-soft); border: 1.5px solid rgba(37, 99, 235, 0.28);
+      border-radius: var(--radius-md); padding: 1.1rem; margin-bottom: 1rem;
+    }
+    .alert-box {
+      padding: 0.7rem 0.9rem; border-radius: var(--radius-sm);
+      background: var(--danger-soft); color: var(--danger);
+      font-size: 0.84rem; font-weight: 800; margin-bottom: 0.85rem; display: none;
+    }
+    .alert-box.show { display: block; }
+
+    .toast {
+      position: fixed; bottom: 1.3rem; left: 50%; transform: translateX(-50%);
+      z-index: 150; background: #0f172a; color: #f8fafc;
+      padding: 0.72rem 1.3rem; border-radius: 999px; font-size: 0.86rem; font-weight: 800;
+      box-shadow: var(--shadow-md); display: none; text-align: center;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand" id="platformBrandTrigger">
+        <div class="brand-icon" aria-hidden="true">🚀</div>
+        <div>
+          <div id="brandTitle" class="brand-title">منصة التطبيقات التعليمية</div>
+          <div id="brandSub" class="brand-sub">100% مجانية • تعمل بدون إنترنت</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="lang-group" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="ar">العربية</button>
+          <button type="button" class="lang-btn" data-lang="fr">Français</button>
+          <button type="button" class="lang-btn" data-lang="en">English</button>
+        </div>
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle Theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main container">
+    <section class="hero">
+      <div class="trust-pill">
+        <span>🔒</span>
+        <span id="trustText">100% مجاني • آمن للأطفال • يعمل بدون إنترنت وبدون تسجيل</span>
+      </div>
+      <h1 id="heroTitle">تطبيقات تعليمية تفاعلية في متناول يدك 📚</h1>
+      <p id="heroDesc">اختر أي تطبيق لتشغيله فوراً على الشاشة، أو حمله كملف .html مستقل يعمل على الهاتف والحاسوب بدون إنترنت.</p>
+
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div id="statTotalApps" class="stat-val">3</div>
+          <div id="statTotalAppsLbl" class="stat-lbl">إجمالي التطبيقات</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">100%</div>
+          <div id="statFreeLbl" class="stat-lbl">مجاني بالكامل</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">⚡</div>
+          <div id="statOfflineLbl" class="stat-lbl">يعمل أوف لاين</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">🛡️</div>
+          <div id="statSafeLbl" class="stat-lbl">آمن للأطفال</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="searchInput" class="search-input" type="search" placeholder="ابحث عن تطبيق، رياضيات، فرنسية، إدارة القسم..." aria-label="Search apps" />
+      </div>
+      <div id="categoryPills" class="categories" role="tablist"></div>
+    </section>
+
+    <section id="appsGrid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div id="footerCopy">© 2026 منصة التطبيقات التعليمية المجانية</div>
+    </div>
+  </footer>
+
+  <div id="launcherOverlay" class="launcher-overlay" role="dialog" aria-modal="true">
+    <div class="launcher-bar">
+      <button id="closeLauncherBtn" class="launcher-btn" type="button">← العودة للمنصة</button>
+      <div id="launcherTitle" class="launcher-title">App</div>
+      <button id="fullscreenBtn" class="launcher-btn" type="button">⛶ ملء الشاشة</button>
+    </div>
+    <iframe id="launcherFrame" class="launcher-frame" allow="autoplay; fullscreen; microphone" title="Interactive Educational App"></iframe>
+  </div>
+
+  <div id="downloadHelpModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="dlModalTitle">📱 كيف تشغّل التطبيق بدون إنترنت على الهاتف؟</h2>
+        <button id="closeDlModalBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div><span id="dlStep1Prefix">تم تحميل ملف التطبيق</span> (<strong id="dlFileName">app.html</strong>) <span id="dlStep1Suffix">إلى مجلد التنزيلات (Downloads) على جهازك.</span></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div id="dlStep2">افتح مدير الملفات، اضغط على الملف، واختر الفتح بواسطة Google Chrome (أو Safari) للحصول على الصوت التفاعلي الكامل.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div id="dlStep3">يعمل التطبيق الآن 100% بدون إنترنت! يمكنك إضافته للشاشة الرئيسية لفتحه مثل أي تطبيق عادي.</div>
+        </div>
+      </div>
+      <button id="dlOkBtn" class="btn btn-primary" type="button" style="width:100%;">✓ حسناً، فهمت</button>
+    </div>
+  </div>
+
+  <div id="adminLoginModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-header">
+        <h2 id="loginModalTitle">🔐 دخول لوحة الإدارة</h2>
+        <button id="closeLoginBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="loginErrorBox" class="alert-box"></div>
+      <form id="adminLoginForm">
+        <div class="field" style="margin-bottom:0.9rem;">
+          <label for="adminPassInput" id="loginPassLbl">كلمة المرور</label>
+          <input id="adminPassInput" type="password" autocomplete="current-password" required placeholder="••••••••••••" />
+        </div>
+        <button id="adminLoginSubmit" type="submit" class="btn btn-primary" style="width:100%;">دخول آمن</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminPanelModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal modal-xl">
+      <div class="modal-header">
+        <h2 id="panelTitle">⚙️ لوحة التحكم</h2>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="saveAllBtn" class="btn btn-download" type="button" style="min-height:40px;padding:0.4rem 0.85rem;">💾 حفظ جميع التغييرات</button>
+          <button id="logoutAdminBtn" class="btn btn-danger" type="button" style="min-height:40px;padding:0.4rem 0.85rem;">خروج</button>
+          <button id="closePanelBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab active" data-tab="manage">📋 إدارة التطبيقات</button>
+        <button type="button" class="admin-tab" data-tab="form">➕ إضافة / تعديل تطبيق</button>
+        <button type="button" class="admin-tab" data-tab="deploy">🚀 التصدير والنشر</button>
+        <button type="button" class="admin-tab" data-tab="security">🔑 الأمان وكلمة المرور</button>
+      </div>
+
+      <div id="tab-manage" class="admin-tab-content">
+        <div id="adminAppsList" class="admin-list"></div>
+      </div>
+
+      <div id="tab-form" class="admin-tab-content" style="display:none;">
+        <form id="appEditorForm">
+          <input type="hidden" id="editAppId" />
+          <div class="form-grid form-grid-3">
+            <div class="field"><label>العنوان (AR) *</label><input id="fTitleAr" type="text" required placeholder="تطبيق الحساب الذهني" /></div>
+            <div class="field"><label>Titre (FR) *</label><input id="fTitleFr" type="text" required placeholder="Calcul Mental" /></div>
+            <div class="field"><label>Title (EN) *</label><input id="fTitleEn" type="text" required placeholder="Mental Math" /></div>
+          </div>
+          <div class="form-grid form-grid-3">
+            <div class="field"><label>الوصف (AR)</label><textarea id="fDescAr" placeholder="وصف مختصر للتطبيق..."></textarea></div>
+            <div class="field"><label>Description (FR)</label><textarea id="fDescFr" placeholder="Brève description..."></textarea></div>
+            <div class="field"><label>Description (EN)</label><textarea id="fDescEn" placeholder="Short description..."></textarea></div>
+          </div>
+          <div class="form-grid form-grid-3">
+            <div class="field">
+              <label>الفئة / Category</label>
+              <select id="fCategory">
+                <option value="math">🔢 الرياضيات والحساب الذهني</option>
+                <option value="languages">🗣️ اللغات والقراءة</option>
+                <option value="classroom">🏫 إدارة وضبط القسم</option>
+                <option value="games">📖 قصص وألعاب تفاعلية</option>
+              </select>
+            </div>
+            <div class="field"><label>الفئة المستهدفة / Level</label><input id="fAudience" type="text" value="ابتدائي / Primary (6–12)" /></div>
+            <div class="field"><label>الأيقونة (Emoji)</label><input id="fIcon" type="text" value="🎯" maxlength="4" /></div>
+          </div>
+          <div class="form-grid form-grid-3">
+            <div class="field"><label>لون البطاقة / Accent Gradient</label><input id="fColor" type="color" value="#2563eb" style="padding:0.2rem;" /></div>
+            <div class="field"><label>اسم الملف المستضاف (.html)</label><input id="fFileName" type="text" placeholder="mental-math.html" /></div>
+            <div class="field"><label>الحجم / Size</label><input id="fFileSize" type="text" value="45 KB" /></div>
+          </div>
+          <div class="field" style="margin-bottom:0.85rem;">
+            <label for="fApkUrl">رابط تطبيق أندرويد APK (اختياري) / Android APK URL (Optional)</label>
+            <input id="fApkUrl" type="url" placeholder="https://github.com/.../app.apk" dir="ltr" />
+          </div>
+          <div class="field" style="margin-bottom:0.9rem;">
+            <label>رفع ملف التطبيق محلياً (.html) للمعاينة الفورية وتخزينه في IndexedDB (اختياري)</label>
+            <input id="fFileUpload" type="file" accept=".html,text/html" />
+          </div>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary" style="flex:1;">💾 حفظ التطبيق في الكتالوج</button>
+            <button type="button" id="resetFormBtn" class="btn btn-ghost">إفراغ الحقول</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="tab-deploy" class="admin-tab-content" style="display:none;">
+        <div class="deploy-card">
+          <h3 style="font-weight:900;margin-bottom:0.4rem;">🚀 تصدير النسخة المحدّثة</h3>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.9rem;">
+            سيقوم النظام بحقن أحدث قائمة تطبيقات داخل ملف <strong>index.html</strong> نظيف وجاهز للرفع المباشر.
+          </p>
+          <button id="exportHtmlBtn" type="button" class="btn btn-primary" style="width:100%;">
+            ⬇️ تحميل النسخة المحدّثة (index.html)
+          </button>
+        </div>
+
+        <div class="form-grid form-grid-2">
+          <button id="exportJsonBtn" type="button" class="btn btn-download" style="width:100%;">📦 تصدير نسخة احتياطية (.json)</button>
+          <label class="btn btn-ghost" style="width:100%;cursor:pointer;">
+            📥 استيراد نسخة احتياطية (.json)
+            <input id="importJsonInput" type="file" accept=".json,application/json" style="display:none;" />
+          </label>
+        </div>
+      </div>
+
+      <div id="tab-security" class="admin-tab-content" style="display:none;">
+        <div id="passChangeAlert" class="alert-box"></div>
+        <form id="changePasswordForm" style="max-width:460px;">
+          <div class="field" style="margin-bottom:0.75rem;">
+            <label>كلمة المرور الحالية</label>
+            <input id="currPass" type="password" required />
+          </div>
+          <div class="field" style="margin-bottom:0.75rem;">
+            <label>كلمة المرور الجديدة (8 أحرف على الأقل)</label>
+            <input id="newPass" type="password" required />
+          </div>
+          <div class="field" style="margin-bottom:0.9rem;">
+            <label>تأكيد كلمة المرور الجديدة</label>
+            <input id="confirmPass" type="password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">🔐 تحديث كلمة المرور</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DEFAULT_ADMIN_HASH = "49c80eec4a70149444ea0810c142d4f4b469be14f2d4f916f681db5984c32c7e";
+    const STORAGE_KEYS = {
+      catalog: "edu_platform_catalog_v2",
+      theme: "edu_platform_theme_v2",
+      lang: "edu_platform_lang_v2",
+      passHash: "edu_platform_admin_hash_v2",
+      lockUntil: "edu_platform_lock_until_v2",
+      attempts: "edu_platform_failed_attempts_v2"
+    };
+
+    /*__INITIAL_CATALOG_START__*/
+    const DEFAULT_APPS_CATALOG = [
+      {
+        id: "mental-math-fluency",
+        category: "math",
+        icon: "🔢",
+        color: "#2563eb",
+        fileName: "mental-math.html",
+        fileSize: "42 KB",
+        published: true,
+        title: {
+          ar: "تطبيق الحساب الذهني",
+          fr: "Calcul Mental & Fluidité",
+          en: "Mental Math Fluency"
+        },
+        description: {
+          ar: "تمارين سريعة وممتعة في الجمع والطرح والضرب لتقوية الطلاقة الحسابية وسرعة البديهة بدون إنترنت.",
+          fr: "Exercices rapides d'addition, soustraction et multiplication pour renforcer la fluidité mathématique hors ligne.",
+          en: "Fast, engaging addition, subtraction, and multiplication drills to build math fluency completely offline."
+        },
+        targetAudience: { ar: "ابتدائي (6–12)", fr: "Primaire (6–12)", en: "Primary (6–12)" }
+      },
+      {
+        id: "french-word-reader",
+        category: "languages",
+        icon: "🗣️",
+        color: "#059669",
+        fileName: "french-reading.html",
+        fileSize: "48 KB",
+        published: true,
+        title: {
+          ar: "قارئ الفرنسية كلمة بكلمة",
+          fr: "Lecteur Français Mot-à-Mot",
+          en: "French Word-by-Word Reader"
+        },
+        description: {
+          ar: "قراءة تفاعلية مع نطق فرنسي واضح وتظليل متزامن كلمةً بكلمة لدعم المبتدئين والأولياء.",
+          fr: "Lecture interactive avec voix fr-FR claire et surlignage mot par mot pour accompagner les débutants.",
+          en: "Interactive reading with clear French voice output and word-by-word highlighting for beginner readers."
+        },
+        targetAudience: { ar: "مبتدئون / ابتدائي", fr: "Débutants / Primaire", en: "Beginners / Primary" }
+      },
+      {
+        id: "classroom-behavior-manager",
+        category: "classroom",
+        icon: "🏫",
+        color: "#7c3aed",
+        fileName: "classroom-manager.html",
+        fileSize: "54 KB",
+        published: true,
+        title: {
+          ar: "تطبيق ضبط القسم والمواظبة",
+          fr: "Gestion de Classe & Assiduité",
+          en: "Classroom Behavior & Attendance"
+        },
+        description: {
+          ar: "لوحة ذكية للأستاذ ثلاثية اللغات لتتبع النقاط، الحضور السريع، المؤقت البصري والاختيار العشوائي العادل.",
+          fr: "Tableau interactif trilingue : points, présences rapides, minuteur visuel et tirage au sort équitable.",
+          en: "Trilingual teacher board with behavior points, quick attendance, visual timer, and fair random picker."
+        },
+        targetAudience: { ar: "الأساتذة والمربون", fr: "Enseignants", en: "Teachers & Educators" }
+      }
+    ];
+    /*__INITIAL_CATALOG_END__*/
+
+    const I18N = {
+      ar: {
+        pageTitle: "منصة التطبيقات التعليمية — 100% مجاني وبدون إنترنت",
+        brandTitle: "منصة التطبيقات التعليمية",
+        brandSub: "100% مجانية • تعمل بدون إنترنت",
+        trustText: "100% مجاني • آمن للأطفال • يعمل بدون إنترنت وبدون تسجيل",
+        heroTitle: "تطبيقات تعليمية تفاعلية في متناول يدك 📚",
+        heroDesc: "اختر أي تطبيق لتشغيله فوراً على الشاشة، أو حمله كملف .html مستقل يعمل على الهاتف والحاسوب بدون إنترنت.",
+        statTotalAppsLbl: "إجمالي التطبيقات",
+        statFreeLbl: "مجاني بالكامل",
+        statOfflineLbl: "يعمل أوف لاين",
+        statSafeLbl: "آمن للأطفال",
+        searchPlaceholder: "ابحث عن تطبيق، رياضيات، فرنسية، إدارة القسم...",
+        cats: {
+          all: "الكل",
+          math: "🔢 الرياضيات والحساب الذهني",
+          languages: "🗣️ اللغات والقراءة",
+          classroom: "🏫 إدارة وضبط القسم",
+          games: "📖 قصص وألعاب تفاعلية"
+        },
+        badgeFree: "مجاني",
+        badgeOffline: "أوف لاين",
+        btnLaunch: "▶ تشغيل الآن",
+        btnDownload: "⬇️ تحميل أوف لاين",
+        btnApk: "🤖 تحميل APK",
+        btnShare: "💬 مشاركة",
+        backBtn: "← العودة للمنصة",
+        fullBtn: "⛶ ملء الشاشة",
+        emptyText: "لا توجد تطبيقات مطابقة لبحثك حالياً.",
+        footerCopy: "© 2026 منصة التطبيقات التعليمية المجانية",
+        dlModalTitle: "📱 كيف تشغّل التطبيق بدون إنترنت على الهاتف؟",
+        dlStep1Prefix: "تم تحميل ملف التطبيق",
+        dlStep1Suffix: "إلى مجلد التنزيلات (Downloads) على جهازك.",
+        dlStep2: "افتح مدير الملفات، اضغط على الملف، واختر الفتح بواسطة Google Chrome (أو Safari) للحصول على الصوت التفاعلي الكامل.",
+        dlStep3: "يعمل التطبيق الآن 100% بدون إنترنت! يمكنك إضافته للشاشة الرئيسية لفتحه مثل أي تطبيق عادي.",
+        dlOkBtn: "✓ حسناً، فهمت",
+        sharePrefix: "جرّب هذا التطبيق التعليمي المجاني (يعمل بدون إنترنت):",
+        toastCopied: "تم نسخ الرابط!",
+        toastSaved: "تم حفظ جميع التغييرات بنجاح!"
+      },
+      fr: {
+        pageTitle: "Portail d'Apps Éducatives — 100% Gratuit & Hors-ligne",
+        brandTitle: "Portail Éducatif",
+        brandSub: "100% Gratuit • Hors-ligne",
+        trustText: "100% Gratuit • Sûr pour les enfants • Hors-ligne & sans inscription",
+        heroTitle: "Vos applications éducatives en un clic 📚",
+        heroDesc: "Lancez chaque application en plein écran ou téléchargez son fichier .html pour l'utiliser sans Internet.",
+        statTotalAppsLbl: "Total des Apps",
+        statFreeLbl: "100% Gratuit",
+        statOfflineLbl: "Prêt Hors-ligne",
+        statSafeLbl: "Sûr Enfants",
+        searchPlaceholder: "Rechercher une app, maths, français, classe...",
+        cats: {
+          all: "Tout",
+          math: "🔢 Maths & Calcul Mental",
+          languages: "🗣️ Langues & Lecture",
+          classroom: "🏫 Gestion de Classe",
+          games: "📖 Histoires & Jeux"
+        },
+        badgeFree: "Gratuit",
+        badgeOffline: "Hors-ligne",
+        btnLaunch: "▶ Lancer",
+        btnDownload: "⬇️ Télécharger",
+        btnApk: "🤖 Télécharger APK",
+        btnShare: "💬 Partager",
+        backBtn: "← Retour au portail",
+        fullBtn: "⛶ Plein écran",
+        emptyText: "Aucune application trouvée pour votre recherche.",
+        footerCopy: "© 2026 Portail Éducatif Gratuit",
+        dlModalTitle: "📱 Ouvrir l'application hors-ligne sur mobile",
+        dlStep1Prefix: "Le fichier",
+        dlStep1Suffix: "a été téléchargé dans votre dossier Téléchargements.",
+        dlStep2: "Ouvrez le gestionnaire de fichiers et choisissez Google Chrome (ou Safari) pour profiter de l'audio complet.",
+        dlStep3: "L'app fonctionne maintenant 100% hors-ligne ! Ajoutez-la à l'écran d'accueil.",
+        dlOkBtn: "✓ Compris",
+        sharePrefix: "Découvrez cette app éducative gratuite (hors-ligne) :",
+        toastCopied: "Lien copié !",
+        toastSaved: "Toutes les modifications sont enregistrées !"
+      },
+      en: {
+        pageTitle: "Educational App Platform — 100% Free & Offline",
+        brandTitle: "EduApp Platform",
+        brandSub: "100% Free • Offline Ready",
+        trustText: "100% Free • Child-Safe • Offline & No Signup",
+        heroTitle: "Interactive Educational Apps in One Click 📚",
+        heroDesc: "Launch any app instantly in full screen or download its standalone .html file to use offline on phone or PC.",
+        statTotalAppsLbl: "Total Apps",
+        statFreeLbl: "100% Free",
+        statOfflineLbl: "Offline Ready",
+        statSafeLbl: "Child-Safe",
+        searchPlaceholder: "Search apps, math, French, classroom...",
+        cats: {
+          all: "All",
+          math: "🔢 Math & Mental Math",
+          languages: "🗣️ Languages & Reading",
+          classroom: "🏫 Classroom Management",
+          games: "📖 Stories & Games"
+        },
+        badgeFree: "Free",
+        badgeOffline: "Offline",
+        btnLaunch: "▶ Launch App",
+        btnDownload: "⬇️ Offline Download",
+        btnApk: "🤖 Download APK",
+        btnShare: "💬 Share",
+        backBtn: "← Back to Platform",
+        fullBtn: "⛶ Fullscreen",
+        emptyText: "No apps found matching your search.",
+        footerCopy: "© 2026 Educational App Platform",
+        dlModalTitle: "📱 How to Open the App Offline on Mobile",
+        dlStep1Prefix: "The app file",
+        dlStep1Suffix: "has been saved to your Downloads folder.",
+        dlStep2: "Open your File Manager, tap the file, and open it with Google Chrome (or Safari) for full audio support.",
+        dlStep3: "The app now runs 100% offline! Add it to your home screen for one-tap access.",
+        dlOkBtn: "✓ Got it",
+        sharePrefix: "Check out this free offline educational app:",
+        toastCopied: "Link copied to clipboard!",
+        toastSaved: "All changes saved successfully!"
+      }
+    };
+
+    let currentLang = "ar";
+    let activeCategory = "all";
+    let searchQuery = "";
+    let appsCatalog = loadCatalog();
+    let adminAuthenticated = false;
+    let idb = null;
+
+    function openDB() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) return resolve(null);
+        const req = indexedDB.open("EduPlatformFilesDB", 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains("files")) {
+            db.createObjectStore("files", { keyPath: "id" });
+          }
+        };
+        req.onsuccess = (e) => { idb = e.target.result; resolve(idb); };
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    function saveFileToIDB(id, fileName, content) {
+      return new Promise((resolve) => {
+        if (!idb) return resolve(false);
+        const tx = idb.transaction("files", "readwrite");
+        tx.objectStore("files").put({ id, fileName, content });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    }
+
+    function getFileFromIDB(id) {
+      return new Promise((resolve) => {
+        if (!idb) return resolve(null);
+        const tx = idb.transaction("files", "readonly");
+        const req = tx.objectStore("files").get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    function deleteFileFromIDB(id) {
+      return new Promise((resolve) => {
+        if (!idb) return resolve();
+        const tx = idb.transaction("files", "readwrite");
+        tx.objectStore("files").delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    }
+
+    function loadCatalog() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.catalog);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_APPS_CATALOG));
+    }
+
+    function persistCatalog() {
+      try { localStorage.setItem(STORAGE_KEYS.catalog, JSON.stringify(appsCatalog)); } catch (e) {}
+    }
+
+    async function sha256Hex(text) {
+      if (window.crypto && window.crypto.subtle) {
+        const enc = new TextEncoder().encode(text);
+        const buf = await window.crypto.subtle.digest("SHA-256", enc);
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+      let h = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        h ^= text.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16).padStart(8, "0");
+    }
+
+    async function verifyAdminPassword(inputPass) {
+      const targetHash = localStorage.getItem(STORAGE_KEYS.passHash) || DEFAULT_ADMIN_HASH;
+      return (await sha256Hex(inputPass)) === targetHash;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function makeGradient(hex) {
+      return `linear-gradient(135deg, ${hex || "#2563eb"}, #0f172a)`;
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      ta.remove();
+    }
+
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    function applyTheme(theme) {
+      const dark = theme === "dark";
+      document.documentElement.classList.toggle("dark", dark);
+      themeToggleBtn.textContent = dark ? "☀️" : "🌙";
+      try { localStorage.setItem(STORAGE_KEYS.theme, theme); } catch (e) {}
+    }
+    themeToggleBtn.addEventListener("click", () => {
+      applyTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
+    });
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.title = t.pageTitle;
+
+      document.getElementById("brandTitle").textContent = t.brandTitle;
+      document.getElementById("brandSub").textContent = t.brandSub;
+      document.getElementById("trustText").textContent = t.trustText;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("statTotalAppsLbl").textContent = t.statTotalAppsLbl;
+      document.getElementById("statFreeLbl").textContent = t.statFreeLbl;
+      document.getElementById("statOfflineLbl").textContent = t.statOfflineLbl;
+      document.getElementById("statSafeLbl").textContent = t.statSafeLbl;
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("footerCopy").textContent = t.footerCopy;
+      document.getElementById("closeLauncherBtn").textContent = t.backBtn;
+      document.getElementById("fullscreenBtn").textContent = t.fullBtn;
+      document.getElementById("dlModalTitle").textContent = t.dlModalTitle;
+      document.getElementById("dlStep1Prefix").textContent = t.dlStep1Prefix;
+      document.getElementById("dlStep1Suffix").textContent = t.dlStep1Suffix;
+      document.getElementById("dlStep2").textContent = t.dlStep2;
+      document.getElementById("dlStep3").textContent = t.dlStep3;
+      document.getElementById("dlOkBtn").textContent = t.dlOkBtn;
+
+      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+      try { localStorage.setItem(STORAGE_KEYS.lang, lang); } catch (e) {}
+
+      renderCategories();
+      renderApps();
+    }
+    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => setLanguage(b.dataset.lang)));
+
+    function renderCategories() {
+      const wrap = document.getElementById("categoryPills");
+      const cats = I18N[currentLang].cats;
+      const keys = ["all", "math", "languages", "classroom", "games"];
+      wrap.innerHTML = keys.map((k) =>
+        `<button type="button" class="pill ${activeCategory === k ? "active" : ""}" data-cat="${k}">${escapeHtml(cats[k])}</button>`
+      ).join("");
+      wrap.querySelectorAll(".pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderCategories();
+          renderApps();
+        });
+      });
+    }
+
+    function renderApps() {
+      const grid = document.getElementById("appsGrid");
+      const t = I18N[currentLang];
+      const q = searchQuery.trim().toLowerCase();
+      const publishedApps = appsCatalog.filter((a) => a.published !== false);
+
+      document.getElementById("statTotalApps").textContent = publishedApps.length;
+
+      const filtered = publishedApps.filter((app) => {
+        const matchCat = activeCategory === "all" || app.category === activeCategory;
+        const blob = `${app.title?.ar || ""} ${app.title?.fr || ""} ${app.title?.en || ""} ${app.description?.ar || ""} ${app.description?.fr || ""} ${app.description?.en || ""}`.toLowerCase();
+        return matchCat && (!q || blob.includes(q));
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">${escapeHtml(t.emptyText)}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((app) => {
+        const title = (app.title && app.title[currentLang]) || app.title?.en || app.title?.ar || "App";
+        const desc = (app.description && app.description[currentLang]) || app.description?.en || app.description?.ar || "";
+        const audience = (typeof app.targetAudience === "string")
+          ? app.targetAudience
+          : (app.targetAudience?.[currentLang] || app.targetAudience?.en || "");
+        const shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(`${t.sharePrefix} ${title}\n${window.location.href}`)}`;
+        const apkUrl = (app.apkUrl || "").trim();
+        const apkButtonHtml = apkUrl
+          ? `<a href="${escapeHtml(apkUrl)}" target="_blank" rel="noopener noreferrer" download class="btn btn-download" style="grid-column:1 / -1;">${escapeHtml(t.btnApk)}</a>`
+          : "";
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="app-icon" style="background:${makeGradient(app.color)};">${escapeHtml(app.icon || "🎓")}</div>
+              <div class="badges">
+                <span class="badge badge-free">${escapeHtml(t.badgeFree)}</span>
+                <span class="badge badge-off">${escapeHtml(t.badgeOffline)}</span>
+              </div>
+            </div>
+            <h2 class="card-title">${escapeHtml(title)}</h2>
+            <p class="card-desc">${escapeHtml(desc)}</p>
+            <div class="card-meta">
+              <span>🎯 ${escapeHtml(audience)}</span>
+              <span>📄 ${escapeHtml(app.fileSize || "45 KB")}</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary" data-launch="${escapeHtml(app.id)}">${escapeHtml(t.btnLaunch)}</button>
+              <button type="button" class="btn btn-download" data-dl="${escapeHtml(app.id)}">${escapeHtml(t.btnDownload)}</button>
+              ${apkButtonHtml}
+              <a href="${shareUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-share" data-copy="${escapeHtml(title)}">${escapeHtml(t.btnShare)}</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-launch]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const app = appsCatalog.find((a) => a.id === btn.dataset.launch);
+          if (app) openLauncher(app);
+        });
+      });
+
+      grid.querySelectorAll("[data-dl]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const app = appsCatalog.find((a) => a.id === btn.dataset.dl);
+          if (app) downloadOfflineApp(app);
+        });
+      });
+
+      grid.querySelectorAll("[data-copy]").forEach((link) => {
+        link.addEventListener("click", () => {
+          copyTextFallback(window.location.href);
+          showToast(t.toastCopied);
+        });
+      });
+    }
+
+    const launcherOverlay = document.getElementById("launcherOverlay");
+    const launcherFrame = document.getElementById("launcherFrame");
+    let currentBlobUrl = null;
+
+    async function openLauncher(app) {
+      document.getElementById("launcherTitle").textContent = `${app.icon || "🎓"} ${app.title?.[currentLang] || app.title?.en || ""}`;
+      if (currentBlobUrl) { URL.revokeObjectURL(currentBlobUrl); currentBlobUrl = null; }
+
+      const localFile = await getFileFromIDB(app.id);
+      if (localFile && localFile.content) {
+        const blob = new Blob([localFile.content], { type: "text/html;charset=utf-8" });
+        currentBlobUrl = URL.createObjectURL(blob);
+        launcherFrame.src = currentBlobUrl;
+      } else {
+        launcherFrame.src = app.fileName || "about:blank";
+      }
+
+      launcherOverlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    document.getElementById("closeLauncherBtn").addEventListener("click", () => {
+      launcherOverlay.classList.remove("open");
+      launcherFrame.src = "about:blank";
+      document.body.style.overflow = "";
+      if (currentBlobUrl) { URL.revokeObjectURL(currentBlobUrl); currentBlobUrl = null; }
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    });
+
+    document.getElementById("fullscreenBtn").addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) await launcherOverlay.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch (e) {}
+    });
+
+    const downloadHelpModal = document.getElementById("downloadHelpModal");
+    async function downloadOfflineApp(app) {
+      const fName = app.fileName || `${app.id}.html`;
+      document.getElementById("dlFileName").textContent = fName;
+      downloadHelpModal.classList.add("open");
+
+      const localFile = await getFileFromIDB(app.id);
+      if (localFile && localFile.content) {
+        const blob = new Blob([localFile.content], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = fName; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        return;
+      }
+
+      try {
+        const res = await fetch(fName);
+        if (!res.ok) throw new Error("Fetch failed");
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = fName; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (err) {
+        const a = document.createElement("a");
+        a.href = fName; a.download = fName; a.click();
+      }
+    }
+
+    document.getElementById("closeDlModalBtn").addEventListener("click", () => downloadHelpModal.classList.remove("open"));
+    document.getElementById("dlOkBtn").addEventListener("click", () => downloadHelpModal.classList.remove("open"));
+
+    const adminLoginModal = document.getElementById("adminLoginModal");
+    const adminPanelModal = document.getElementById("adminPanelModal");
+    const loginErrorBox = document.getElementById("loginErrorBox");
+
+    function openAdminEntry() {
+      if (adminAuthenticated) {
+        openAdminPanel();
+      } else {
+        loginErrorBox.classList.remove("show");
+        document.getElementById("adminPassInput").value = "";
+        adminLoginModal.classList.add("open");
+      }
+    }
+
+    document.getElementById("closeLoginBtn").addEventListener("click", () => adminLoginModal.classList.remove("open"));
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.altKey && e.key.toLowerCase() === "m") {
+        e.preventDefault();
+        openAdminEntry();
+      }
+    });
+
+    (function initBrandTapGesture() {
+      const brandEl = document.getElementById("platformBrandTrigger");
+      let tapCount = 0;
+      let tapTimer = null;
+      brandEl.addEventListener("click", () => {
+        tapCount++;
+        if (tapCount === 1) {
+          tapTimer = setTimeout(() => {
+            tapCount = 0;
+          }, 2000);
+        }
+        if (tapCount >= 5) {
+          clearTimeout(tapTimer);
+          tapCount = 0;
+          openAdminEntry();
+        }
+      });
+    })();
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const lockUntil = parseInt(localStorage.getItem(STORAGE_KEYS.lockUntil) || "0", 10);
+      const now = Date.now();
+      if (now < lockUntil) {
+        const sec = Math.ceil((lockUntil - now) / 1000);
+        loginErrorBox.textContent = `تم قفل الدخول مؤقتاً. انتظر ${sec} ثانية.`;
+        loginErrorBox.classList.add("show");
+        return;
+      }
+
+      const pass = document.getElementById("adminPassInput").value;
+      const ok = await verifyAdminPassword(pass);
+      if (ok) {
+        localStorage.removeItem(STORAGE_KEYS.attempts);
+        localStorage.removeItem(STORAGE_KEYS.lockUntil);
+        adminAuthenticated = true;
+        adminLoginModal.classList.remove("open");
+        openAdminPanel();
+      } else {
+        const attempts = parseInt(localStorage.getItem(STORAGE_KEYS.attempts) || "0", 10) + 1;
+        if (attempts >= 3) {
+          localStorage.setItem(STORAGE_KEYS.lockUntil, String(now + 30000));
+          localStorage.setItem(STORAGE_KEYS.attempts, "0");
+          loginErrorBox.textContent = "3 محاولات خاطئة! تم تفعيل الحماية لمدة 30 ثانية.";
+        } else {
+          localStorage.setItem(STORAGE_KEYS.attempts, String(attempts));
+          loginErrorBox.textContent = `كلمة المرور غير صحيحة. المتبقي: ${3 - attempts} محاولة.`;
+        }
+        loginErrorBox.classList.add("show");
+      }
+    });
+
+    function openAdminPanel() {
+      renderAdminList();
+      adminPanelModal.classList.add("open");
+    }
+
+    document.getElementById("closePanelBtn").addEventListener("click", () => adminPanelModal.classList.remove("open"));
+    document.getElementById("logoutAdminBtn").addEventListener("click", () => {
+      adminAuthenticated = false;
+      adminPanelModal.classList.remove("open");
+      showToast("تم تسجيل الخروج.");
+    });
+
+    document.querySelectorAll(".admin-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".admin-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        document.querySelectorAll(".admin-tab-content").forEach((c) => c.style.display = "none");
+        document.getElementById(`tab-${tab.dataset.tab}`).style.display = "block";
+      });
+    });
+
+    function switchAdminTab(name) {
+      const btn = document.querySelector(`.admin-tab[data-tab="${name}"]`);
+      if (btn) btn.click();
+    }
+
+    function renderAdminList() {
+      const list = document.getElementById("adminAppsList");
+      list.innerHTML = appsCatalog.map((app, idx) => `
+        <div class="admin-row">
+          <div class="admin-row-info">
+            <div class="admin-row-icon" style="background:${makeGradient(app.color)};">${escapeHtml(app.icon || "🎓")}</div>
+            <div>
+              <div style="font-weight:900;">${escapeHtml(app.title?.ar || app.title?.en)}</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(app.fileName)} • ${escapeHtml(app.fileSize)} • ${app.published === false ? "🔒 مخفي" : "✅ منشور"}</div>
+            </div>
+          </div>
+          <div class="admin-row-actions">
+            <button type="button" class="mini-btn" onclick="moveApp(${idx}, -1)" title="Move Up">↑</button>
+            <button type="button" class="mini-btn" onclick="moveApp(${idx}, 1)" title="Move Down">↓</button>
+            <button type="button" class="mini-btn" onclick="togglePublish('${app.id}')">${app.published === false ? "نشر" : "إخفاء"}</button>
+            <button type="button" class="mini-btn" onclick="editApp('${app.id}')">✏️ تعديل</button>
+            <button type="button" class="mini-btn danger" onclick="deleteApp('${app.id}')">🗑️</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.moveApp = (idx, dir) => {
+      const target = idx + dir;
+      if (target < 0 || target >= appsCatalog.length) return;
+      [appsCatalog[idx], appsCatalog[target]] = [appsCatalog[target], appsCatalog[idx]];
+      persistCatalog(); renderAdminList(); renderApps();
+    };
+
+    window.togglePublish = (id) => {
+      const app = appsCatalog.find((a) => a.id === id);
+      if (!app) return;
+      app.published = app.published === false ? true : false;
+      persistCatalog(); renderAdminList(); renderApps();
+    };
+
+    window.editApp = (id) => {
+      const app = appsCatalog.find((a) => a.id === id);
+      if (!app) return;
+      document.getElementById("editAppId").value = app.id;
+      document.getElementById("fTitleAr").value = app.title?.ar || "";
+      document.getElementById("fTitleFr").value = app.title?.fr || "";
+      document.getElementById("fTitleEn").value = app.title?.en || "";
+      document.getElementById("fDescAr").value = app.description?.ar || "";
+      document.getElementById("fDescFr").value = app.description?.fr || "";
+      document.getElementById("fDescEn").value = app.description?.en || "";
+      document.getElementById("fCategory").value = app.category || "math";
+      document.getElementById("fAudience").value = typeof app.targetAudience === "string" ? app.targetAudience : (app.targetAudience?.ar || "");
+      document.getElementById("fIcon").value = app.icon || "🎯";
+      document.getElementById("fColor").value = app.color || "#2563eb";
+      document.getElementById("fFileName").value = app.fileName || "";
+      document.getElementById("fFileSize").value = app.fileSize || "45 KB";
+      document.getElementById("fApkUrl").value = app.apkUrl || "";
+      switchAdminTab("form");
+    };
+
+    window.deleteApp = async (id) => {
+      if (!confirm("هل أنت متأكد من حذف هذا التطبيق نهائياً؟")) return;
+      appsCatalog = appsCatalog.filter((a) => a.id !== id);
+      await deleteFileFromIDB(id);
+      persistCatalog(); renderAdminList(); renderApps();
+      showToast("تم حذف التطبيق.");
+    };
+
+    document.getElementById("resetFormBtn").addEventListener("click", () => {
+      document.getElementById("appEditorForm").reset();
+      document.getElementById("editAppId").value = "";
+    });
+
+    document.getElementById("fFileUpload").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById("fFileName").value = file.name;
+      document.getElementById("fFileSize").value = `${Math.max(1, Math.round(file.size / 1024))} KB`;
+    });
+
+    document.getElementById("appEditorForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("editAppId").value;
+      const id = editId || ("app-" + Date.now());
+      const audienceStr = document.getElementById("fAudience").value.trim() || "Primary";
+
+      const record = {
+        id,
+        category: document.getElementById("fCategory").value,
+        icon: document.getElementById("fIcon").value.trim() || "🎯",
+        color: document.getElementById("fColor").value || "#2563eb",
+        fileName: document.getElementById("fFileName").value.trim() || `${id}.html`,
+        fileSize: document.getElementById("fFileSize").value.trim() || "45 KB",
+        apkUrl: document.getElementById("fApkUrl").value.trim(),
+        published: true,
+        title: {
+          ar: document.getElementById("fTitleAr").value.trim(),
+          fr: document.getElementById("fTitleFr").value.trim(),
+          en: document.getElementById("fTitleEn").value.trim()
+        },
+        description: {
+          ar: document.getElementById("fDescAr").value.trim(),
+          fr: document.getElementById("fDescFr").value.trim(),
+          en: document.getElementById("fDescEn").value.trim()
+        },
+        targetAudience: { ar: audienceStr, fr: audienceStr, en: audienceStr }
+      };
+
+      const fileInput = document.getElementById("fFileUpload");
+      if (fileInput.files && fileInput.files[0]) {
+        const content = await fileInput.files[0].text();
+        await saveFileToIDB(id, record.fileName, content);
+      }
+
+      if (editId) {
+        const idx = appsCatalog.findIndex((a) => a.id === editId);
+        if (idx >= 0) {
+          record.published = appsCatalog[idx].published !== false;
+          appsCatalog[idx] = record;
+        }
+      } else {
+        appsCatalog.unshift(record);
+      }
+
+      persistCatalog();
+      renderAdminList();
+      renderApps();
+      document.getElementById("appEditorForm").reset();
+      document.getElementById("editAppId").value = "";
+      switchAdminTab("manage");
+      showToast(I18N[currentLang].toastSaved);
+    });
+
+    document.getElementById("saveAllBtn").addEventListener("click", () => {
+      persistCatalog();
+      renderApps();
+      showToast(I18N[currentLang].toastSaved);
+    });
+
+    document.getElementById("exportHtmlBtn").addEventListener("click", () => {
+      let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const newBlock = `/*__INITIAL_CATALOG_START__*/\n    const DEFAULT_APPS_CATALOG = ${JSON.stringify(appsCatalog, null, 2)};\n    /*__INITIAL_CATALOG_END__*/`;
+      fullHtml = fullHtml.replace(/\/\*__INITIAL_CATALOG_START__\*\/[\s\S]*?\/\*__INITIAL_CATALOG_END__\*\//, newBlock);
+
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "index.html"; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("تم تصدير index.html الجاهز للنشر!");
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(appsCatalog, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "edu-apps-backup.json"; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (Array.isArray(parsed)) {
+          appsCatalog = parsed;
+          persistCatalog(); renderAdminList(); renderApps();
+          showToast("تم استيراد النسخة الاحتياطية بنجاح!");
+        }
+      } catch (err) {
+        showToast("ملف JSON غير صالح.");
+      }
+    });
+
+    document.getElementById("changePasswordForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const alertBox = document.getElementById("passChangeAlert");
+      const curr = document.getElementById("currPass").value;
+      const next = document.getElementById("newPass").value;
+      const conf = document.getElementById("confirmPass").value;
+
+      if (!(await verifyAdminPassword(curr))) {
+        alertBox.textContent = "كلمة المرور الحالية غير صحيحة.";
+        alertBox.classList.add("show");
+        return;
+      }
+      if (next.length < 8 || next !== conf) {
+        alertBox.textContent = "تأكد من مطابقة كلمة المرور الجديدة وأنها 8 أحرف على الأقل.";
+        alertBox.classList.add("show");
+        return;
+      }
+
+      const newHash = await sha256Hex(next);
+      localStorage.setItem(STORAGE_KEYS.passHash, newHash);
+      alertBox.classList.remove("show");
+      document.getElementById("changePasswordForm").reset();
+      showToast("تم تحديث كلمة المرور بنجاح!");
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderApps();
+    });
+
+    (async function boot() {
+      await openDB();
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+      applyTheme(savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      const savedLang = localStorage.getItem(STORAGE_KEYS.lang);
+      setLanguage(savedLang && I18N[savedLang] ? savedLang : "ar");
+    })();
+  </script>
+</body>
+</html>
